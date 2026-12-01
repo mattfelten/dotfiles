@@ -10,6 +10,10 @@ Handles `gh pr create|edit` and `glab mr create|update`. Pulls the description
 out of the command, has a model read it the way a reviewer would, and denies the
 tool call with that critique if it doesn't land.
 
+A repo that ships its own PR/MR template sets its own rules, so the check stands
+aside there: the template, the repo's contributor docs and its CI decide. Matt's
+standard below is the fallback for repos without one.
+
 The check is structural, not a word count. Every description must carry a
 Why/Purpose and a What's Changed written as bullets, one fact each, because a
 reviewer skims a list and has to read a paragraph. Every other section (Gallery,
@@ -48,6 +52,13 @@ TRIGGER = re.compile(
 BODY_FLAGS = {"--body", "-b", "--description", "-d", "--notes"}
 FILE_FLAGS = {"--body-file", "-F", "--description-file"}
 TITLE_FLAGS = {"--title", "-t"}
+REPO_FLAGS = {"--repo", "-R"}
+
+# Where GitHub and GitLab look for a PR/MR template. File names are matched
+# case-insensitively, as GitHub does.
+TEMPLATE_FILE_DIRS = ("", ".github", "docs")
+TEMPLATE_FILE_NAME = "pull_request_template.md"
+TEMPLATE_DIRS = (".github/PULL_REQUEST_TEMPLATE", ".gitlab/merge_request_templates")
 
 # The same rules are written for an author in ~/.claude/skills/write-mr/standard.md.
 # This copy stays embedded on purpose. It is a judge rubric, not documentation:
@@ -241,8 +252,8 @@ is detail worth keeping that does not help the reviewer, put it in your reply to
 Matt instead of the MR body.
 
 Full guide: ~/.claude/skills/write-mr/standard.md
-Composing one: the write-mr skill reconciles that standard with the repo's own
-MR template, and runs this check on demand before you publish.
+Composing one: the write-mr skill, which runs this check on demand before you
+publish. Repos with their own PR/MR template are exempt from this check.
 If Matt asked for this description as written, re-run with MR_STYLE_SKIP=1 set."""
 
 
@@ -362,6 +373,74 @@ def extract(command):
     return title, body
 
 
+def repo_flag(command):
+    """The `--repo`/`-R` value on the create/update call, if any."""
+    trigger = find_trigger(command)
+    if not trigger:
+        return None
+    tokens = tokenize(command[trigger.start(1):])
+    for i, tok in enumerate(tokens):
+        flag, _, inline = tok.partition("=")
+        if flag in REPO_FLAGS:
+            return inline or (tokens[i + 1] if i + 1 < len(tokens) else None)
+    return None
+
+
+def command_dir(command, cwd):
+    """The directory the create/update call runs in: the last `cd` before it, else the session's."""
+    base = cwd or os.getcwd()
+    trigger = find_trigger(command)
+    head = command[:trigger.start(1)] if trigger else ""
+    cds = re.findall(r"(?:^|[;&|(\n])\s*cd\s+([^\s;&|)]+)", head)
+    if not cds:
+        return base
+    path = os.path.expanduser(cds[-1].strip("'\""))
+    return path if os.path.isabs(path) else os.path.join(base, path)
+
+
+def run(args):
+    try:
+        proc = subprocess.run(args, capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return proc.stdout.strip() if proc.returncode == 0 else None
+
+
+def has_local_template(directory):
+    root = run(["git", "-C", directory, "rev-parse", "--show-toplevel"])
+    if not root:
+        return False
+    for sub in TEMPLATE_FILE_DIRS:
+        try:
+            names = os.listdir(os.path.join(root, sub))
+        except OSError:
+            continue
+        if any(name.lower() == TEMPLATE_FILE_NAME for name in names):
+            return True
+    for sub in TEMPLATE_DIRS:
+        try:
+            if any(name.endswith(".md") for name in os.listdir(os.path.join(root, sub))):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def has_remote_template(repo):
+    """GitHub only: the community profile reports whether a repo has a PR template."""
+    found = run(["gh", "api", "repos/%s/community/profile" % repo, "--jq", ".files.pull_request_template != null"])
+    return found == "true"
+
+
+def repo_has_template(command, cwd):
+    """Whether the target repo ships its own PR/MR template, which then sets the rules."""
+    trigger = find_trigger(command)
+    repo = repo_flag(command)
+    if repo and trigger and trigger.group(1).startswith("gh"):
+        return has_remote_template(repo)
+    return has_local_template(command_dir(command, cwd))
+
+
 TICKET = re.compile(
     r"(atlassian\.net/browse/|linear\.app/|notion\.(?:so|site)/|"
     r"github\.com/[^/\s]+/[^/\s]+/issues/\d+|"
@@ -431,6 +510,9 @@ def main():
 
     title, body = extract(command)
     if not body or not body.strip():
+        allow()
+
+    if repo_has_template(command, payload.get("cwd")):
         allow()
 
     verdict = judge(title, body)

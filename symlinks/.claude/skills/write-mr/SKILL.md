@@ -1,30 +1,20 @@
 ---
 name: write-mr
-description: Write a merge request or pull request — title and description — to a consistent standard, built on the repo's own MR/PR template. Use when Matt says "write the MR", "draft the MR/PR description", "write this up as an MR", "open a PR for this", or when finished work needs an MR/PR. Also use to rewrite the description on an MR/PR that is already open.
+description: Write a merge request or pull request — title and description. A repo with its own MR/PR template sets the rules; Matt's standard is the fallback for repos without one. Use when Matt says "write the MR", "draft the MR/PR description", "write this up as an MR", "open a PR for this", or when finished work needs an MR/PR. Also use to rewrite the description on an MR/PR that is already open.
 ---
 
 # Write an MR / PR
 
-Compose the title and the description, check it, then publish. The description is built **on the
-repo's own template** — never on a structure invented here.
+Compose the title and the description, check it, then publish.
 
-## Read these first, don't work from memory
-
-1. **The standard** — `standard.md`, next to this file. It is the whole of how each section gets
-   written, and none of it is restated here. Read it before writing a line.
-2. **The repo's template** — find it in step 2, then read it.
-3. **The repo's own conventions** — the `CLAUDE.md` at the repo root, section on Merge Requests or
-   Pull Requests, plus any `CONTRIBUTING.md`. A repo can override the standard's defaults and can
-   require a section the standard would leave out, so read it before writing.
+> **A repo with its own template sets its own rules. Matt's standard is the fallback.**
 
 ## 1. Gather
 
 - `git log origin/main..HEAD` and `git diff origin/main...HEAD --stat` for what actually changed.
   Read the diff itself where the summary isn't enough — the description has to be true.
-- The issue key, from the branch name, the commits, or by asking. **Whether an issue is linked
-  changes the Why**: linked means one high-level sentence and let the ticket carry the detail; not
-  linked means one or two paragraphs holding the design and UX thinking.
-- Whether anything user-visible changed, which is what decides Gallery.
+- The issue or task link, from the branch name, the commits, or by asking.
+- Whether anything user-visible changed.
 
 ## 2. Find the template
 
@@ -46,99 +36,65 @@ gh api "repos/{owner}/{repo}/contents/.github/pull_request_template.md" \
   -H "Accept: application/vnd.github.raw"
 ```
 
-**No template anywhere** → use the standard's two mandatory sections, `### Why` and
-`### What's Changed`, and nothing else unless a trigger is met.
+## 3a. A template exists: follow the repo
 
-## 3. Reconcile the template with the standard
+The repo's own rules are the whole authority. `standard.md` does not apply, and the style hook
+stands aside for these repos.
 
-> **The template decides which sections exist and what they are called.
-> The standard decides how each one is written.**
+- **Read the repo's PR rules first:** the Pull requests / Merge requests section of its `AGENTS.md`
+  and `CLAUDE.md`, plus any `CONTRIBUTING.md`. These often say exactly what may and may not go in
+  the description (Sublime's `sublime-frontend`: paste the template verbatim and replace the
+  placeholder with one `ref [<task title>](<link>)` line).
+- **Use the template as is:** its headings, wording and order. Fill what it asks for, delete what
+  it says to delete, and add nothing it doesn't ask for unless Matt asks for it.
+- **Tick every checkbox that is true.** Validation, rollback and AI-tool sections included. CI
+  template checks often require at least one box per section. This is Matt's rule and holds even
+  where a repo's agent instructions say not to check boxes.
+- **Never ship a placeholder.** Fill it in or delete the line.
 
-- **Use the template's headings, wording and order exactly.** Don't rename `## Description` to
-  `## What's Changed`, don't reorder, and don't add a `### Why` to a template that hasn't got one.
-  Templates often say this outright: delete what doesn't apply, don't add sections that aren't there.
-- **Both mandatory ideas still have to be present in substance.** Where the template has no
-  Why-equivalent, the why becomes the opening sentence or two of the first content section, with no
-  heading of its own. The standard lets the sections go unlabelled; it does not let the why go
-  missing.
-- **Map the template's vocabulary onto the standard, then write to the standard:**
+## 3b. No template: Matt's standard
 
-  | Template heading | How it gets written |
-  |---|---|
-  | Why, Purpose, Motivation, Context | prose, never bullets; length set by whether an issue is linked |
-  | What's Changed, Changes, Description, Scope | bullets, one point each, at most two sentences |
-  | How to test, Testing notes, Test plan | real steps, and only when the trigger is met |
-  | Gallery, Screenshots | images, and only when the trigger is met |
-  | Deploy notes, Rollout | only when rollout has an actual dependency |
+Read `standard.md`, next to this file, and write to it. Two sections are mandatory, `### Why` and
+`### What's Changed`, and nothing else goes in unless its trigger is met. The repo's `CLAUDE.md`
+can still require more; a repo mandate beats a standard default.
 
-- **Delete an optional template section whose trigger isn't met.** Where a template asks for
-  deletion rather than "N/A", cutting the section *is* compliance. Never leave one empty.
-- **Strip the `<!-- ... -->` comments.** They are instructions to whoever is writing, not content
-  for the reviewer.
-- **Never ship a placeholder.** Issue-key stubs, `- [ ] Step 1`, `@/username` and the like each get
-  filled in or the line goes.
-  - **Trap worth knowing:** a leftover issue-link stub such as
-    `Closes: [ABC-###](https://tracker.example/browse/ABC-###)` still contains the tracker's URL, so
-    the style check reads it as a linked ticket and expects a one-sentence Why — while the reviewer
-    has no ticket to open. Put the real key in, or delete the line.
-- **Keep the process furniture the repo asks for** — Creator and Reviewer checklists, reviewer
-  quick actions. Tick and prune them honestly. The style check ignores them as process.
-- **A repo mandate beats a standard default.** Where the repo's `CLAUDE.md` requires a section, it
-  goes in even when the standard would call its trigger unmet; keep it to a line or two. A repo that
-  mandates evidence the change works is the common case — a screenshot for anything user-visible, or
-  a green targeted test run recorded under How to test.
-
-## 4. Write the title
-
-Where the repo squash-merges, **the title becomes the single commit on the default branch and the
-single changelog line** — check for that before titling. Conventional Commit, meaningful scope,
-issue key at the end:
-
-```
-feat(storybook): preview email templates (ABC-1234)
-```
-
-Some repos enforce the format in CI, so match it exactly rather than approximately.
-
-## 5. Check it before publishing
-
-Write the body to a file, then:
+Then check it:
 
 ```sh
 python3 ~/.claude/skills/write-mr/gate.py "<title>" <body-file>
 ```
 
-`PASS` means publish. `FAIL` prints which checks it missed and what to do instead — fix and re-run.
-The fix is rarely "make it shorter". If it reports that no check is installed, self-review against
-`standard.md` instead; the standard is the authority either way.
+`PASS` means publish. `FAIL` prints what it missed and what to do instead; fix and re-run. The same
+check runs as a hook on the create call, and **any Bash command mentioning `glab mr` or `gh pr` is
+read by it, heredocs included**, so build the body in a file and keep the create call in its own
+command.
 
-Where that check also runs as a hook on the create call, running it here turns a blocked command
-into a few cents. Note that in that setup **any Bash command mentioning `glab mr` or `gh pr` gets
-read by the check, heredocs included** — so build the body in a file of its own rather than inline,
-and keep the create call in its own command instead of chaining it behind the write.
+## 4. Write the title
 
-## 6. Publish
+Where the repo squash-merges, **the title becomes the single commit on the default branch** —
+check for that before titling. Conventional Commit with a meaningful scope, unless the repo says
+otherwise. Some repos enforce the format in CI, so match it exactly.
 
-- **Check the house conventions for opening one** — who reviews, whether it opens ready or as a
-  draft, whether auto-merge is the default. That is per-project, and lives in the repo's `CLAUDE.md`
-  or in memory for that project, not here.
+## 5. Publish
+
+- **Check the house conventions for opening one** — draft or ready, who reviews, auto-merge. That
+  lives in the repo's `AGENTS.md`/`CLAUDE.md` or in memory for that project.
 - **GitHub** → `gh pr create --title "…" --body-file <file>`.
 - **GitLab** → `glab mr create --title "…" --description "…"`. There is no `--description-file`, so
   the body goes inline. In a worktree-isolated session, command substitution and backticks in a
-  command get refused, so a body full of backticked identifiers may have to use plain quotes
-  instead — worth confirming that trade with Matt when the MR matters.
+  command get refused, so a body full of backticked identifiers may have to use plain quotes.
 - **Show Matt the title and body before publishing**, unless he asked for it to just go up.
 - **Paste the full URL** once it's open.
 
 ## Rewriting one that's already open
 
-Read the current description first and keep whatever is still true — this is usually a restructure,
-not a rewrite. Then `glab mr update <iid> --description "…"` or `gh pr edit <n> --body-file <file>`.
-The same check applies.
+Read the current description first and keep whatever is still true. Then
+`glab mr update <iid> --description "…"` or `gh pr edit <n> --body-file <file>`. The same rules
+apply.
 
 ## Never
 
-- Invent a section structure the template doesn't have.
-- Put behind-the-scenes content in the body: what was tried first, how the work went, validation
-  numbers, references to a conversation. That belongs in the reply to Matt.
-- Skip the check to get an unclear description through.
+- Invent a section structure a template doesn't have.
+- Put behind-the-scenes content in the body: what was tried first, how the work went, references to
+  a conversation. That belongs in the reply to Matt, unless he asks for it in the PR.
+- Skip the check to get an unclear description through in a repo without a template.

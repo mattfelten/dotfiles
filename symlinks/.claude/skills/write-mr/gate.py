@@ -40,7 +40,7 @@ def main():
     # The check reads a description out of a create command, so hand it one.
     command = "glab mr create --title %s --description-file %s" % (
         json.dumps(title), body_path)
-    payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}})
+    payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}, "cwd": os.getcwd()})
 
     try:
         proc = subprocess.run(
@@ -53,7 +53,7 @@ def main():
 
     verdict = proc.stdout.strip()
     if not verdict:
-        print("PASS - the description meets the standard.")
+        print("PASS - the description meets the standard, or the repo's own template sets the rules.")
         return 0
 
     try:
