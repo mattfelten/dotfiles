@@ -16,6 +16,7 @@ Profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Follow ai-brain's `C
 - `/learn-taste` mines this session. This is what `/cleanup` runs.
 - `/learn-taste since <YYYY-MM-DD>` or `/learn-taste <session ids>` backfills from past transcripts.
 - `/learn-taste brain` mines ai-brain notes: `me/` and design decisions in the spheres.
+- `/learn-taste work <url or path>` learns from design work Matt made and likes: his website (mattfelten.com), portfolio images, and personal projects.
 - `/learn-taste prune` merges duplicates, tightens vague entries, and surfaces conflicts.
 
 ## Hard rules
@@ -35,6 +36,7 @@ Profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Follow ai-brain's `C
 - An `AskUserQuestion` answer, especially free-text notes and picks that weren't the recommended option.
 - A confirmed non-obvious choice ("keep the right sidebar").
 - A comparison between options ("A is better than B because …").
+- Work Matt made and stands behind. A pattern counts only when it's deliberate and repeats across his work, never from a single instance. The artifact shows what he chose, not why, so every why from this source is _(inferred)_. Cite the evidence as `observed` with the URL or file, for example `<!-- 2026-12-03 · mattfelten.com/work · observed: one accent color across every page -->`. A personal site isn't product UI: generalize only what would hold on a working tool, and note the rest as context.
 
 Skip functional bugs, task, scope and process instructions, tool, git and workflow preferences, one-off content edits, and anything Matt didn't actually react to.
 
@@ -44,7 +46,8 @@ Skip functional bugs, task, scope and process instructions, tool, git and workfl
    - Transcripts: `python3 ~/.claude/skills/learn-taste/extract_turns.py <file-or-dir> [--since YYYY-MM-DD]`. It prints each of Matt's turns with the tail of the message he was answering, and skips headless sessions and subagent reports.
      - Transcripts live in `~/.claude/projects/`. This session is the newest `.jsonl` in this project's folder.
      - For a backfill bigger than about 100KB of output, split it by session and fan out to subagents. Each returns candidate entries in the format below, and you merge them.
-   - `brain` mode: read ai-brain `me/` design notes, then walk the spheres for design projects and their decision notes.
+   - `brain` mode: read ai-brain `me/` design notes, then walk the spheres (including `personal/`) for design projects and their decision notes.
+   - `work` mode: capture each page with a browser tool at desktop and 390px widths, open portfolio images at full size, and read the copy. Look at it, don't just read the HTML.
 2. **Read the profile** before writing, so you extend it instead of duplicating it.
 3. **Match each signal.**
    - An existing entry covers it: add evidence.
