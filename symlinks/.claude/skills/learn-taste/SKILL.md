@@ -1,11 +1,11 @@
 ---
-name: mine-taste
-description: Mine Matt's design taste from Claude Code transcripts and ai-brain into his taste profile (ai-brain me/design-taste.md), the knowledge behind the Matt-as-an-agent design critic. Use when Matt runs /mine-taste, at the end of /cleanup when the session involved UI or design work, or when backfilling taste from past sessions.
+name: learn-taste
+description: Mine Matt's design taste from Claude Code transcripts and ai-brain into his taste profile (ai-brain me/design-taste.md), the knowledge behind the Matt-as-an-agent design critic. Use when Matt runs /learn-taste, at the end of /cleanup when the session involved UI or design work, or when backfilling taste from past sessions.
 metadata:
   version: "1.0.0"
 ---
 
-# mine-taste
+# learn-taste
 
 Turns design reactions Matt has already given into durable taste entries. The profile is what a critic reads to judge UI the way Matt would, so he stops being the only evaluator. Every entry traces back to his own words.
 
@@ -13,10 +13,10 @@ Profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Follow ai-brain's `C
 
 ## Modes
 
-- `/mine-taste` mines this session. This is what `/cleanup` runs.
-- `/mine-taste since <YYYY-MM-DD>` or `/mine-taste <session ids>` backfills from past transcripts.
-- `/mine-taste brain` mines ai-brain notes: `me/` and design decisions in the spheres.
-- `/mine-taste prune` merges duplicates, tightens vague entries, and surfaces conflicts.
+- `/learn-taste` mines this session. This is what `/cleanup` runs.
+- `/learn-taste since <YYYY-MM-DD>` or `/learn-taste <session ids>` backfills from past transcripts.
+- `/learn-taste brain` mines ai-brain notes: `me/` and design decisions in the spheres.
+- `/learn-taste prune` merges duplicates, tightens vague entries, and surfaces conflicts.
 
 ## Hard rules
 
@@ -41,7 +41,7 @@ Skip functional bugs, task, scope and process instructions, tool, git and workfl
 ## Steps
 
 1. **Gather.**
-   - Transcripts: `python3 ~/.claude/skills/mine-taste/extract_turns.py <file-or-dir> [--since YYYY-MM-DD]`. It prints each of Matt's turns with the tail of the message he was answering, and skips headless sessions and subagent reports.
+   - Transcripts: `python3 ~/.claude/skills/learn-taste/extract_turns.py <file-or-dir> [--since YYYY-MM-DD]`. It prints each of Matt's turns with the tail of the message he was answering, and skips headless sessions and subagent reports.
      - Transcripts live in `~/.claude/projects/`. This session is the newest `.jsonl` in this project's folder.
      - For a backfill bigger than about 100KB of output, split it by session and fan out to subagents. Each returns candidate entries in the format below, and you merge them.
    - `brain` mode: read ai-brain `me/` design notes, then walk the spheres for design projects and their decision notes.

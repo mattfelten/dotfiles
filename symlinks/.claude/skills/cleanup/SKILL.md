@@ -171,10 +171,10 @@ published.
 If work is genuinely continuing next session, leave a resume note in the relevant ai-brain
 project folder: current state, next step, and anything non-obvious you'd otherwise re-derive.
 
-### Mine taste
+### Learn taste
 
-If the session involved UI or design work, run the `mine-taste` skill on this session
-(`~/.claude/skills/mine-taste/SKILL.md`). It adds Matt's design reactions to his taste profile
+If the session involved UI or design work, run the `learn-taste` skill on this session
+(`~/.claude/skills/learn-taste/SKILL.md`). It adds Matt's design reactions to his taste profile
 in ai-brain without asking. Put its counts in the Memory line of the report and list any
 conflicts under ⚠ Needs you.
 
