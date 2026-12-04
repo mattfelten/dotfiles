@@ -60,21 +60,34 @@ essential context makes the update more trustworthy or actionable.
 
 ### Share or announcement
 
-For showing new work: a proof of concept, a prototype, a launch. Aim for under 100 words. This
-is a person telling colleagues about something they're excited about, not a project report.
+For showing new work: a proof of concept, a prototype, a launch. Aim for 120–180 words. This
+is a person telling colleagues what they did and that they're excited about it, not a project
+report. The shape is: title, opener, loop bullets, "after all that" paragraph, reaction, image,
+closing line, link row.
 
-- **A bold hook line** that replaces the opener. Lead with the most interesting true thing: the
-  surprising finding, the tension, or the problem in human terms. A hook makes someone want to
-  read the next line; a topic label ("Design eval loop: …") doesn't.
-- **The story, in 2–3 sentences of prose.** What we tried, what happened, what it means. Pick
-  the one finding worth remembering and put a concrete detail on it, instead of listing
-  everything that was done. No section labels by default.
-- **The ask, as an invitation.** Say what you actually want from them and why their input
-  matters. Skip generic closers like "Take a look and let me know."
-- Mention what's next in a clause or one short line, not a labeled section.
-
-Labeled sections (**The idea:** / **Where it is today:** / **Next:**) are a fallback for when
-the post has to be skimmed in a few seconds. Don't open with them.
+- **A bold plain title** that names this run or milestone, such as "First Draft of an Agentic
+  Design Loop". Don't write a punchy headline, a finding, or the name of the underlying idea
+  as the title.
+- **An opening sentence in first person** that ties this to what readers already know ("Iterating
+  on the X idea I posted about a while ago, I ran [the exact prompt or task] through …"),
+  ending with a lead-in: "The loop looked like this:". Quote the prompt itself rather than
+  describing it.
+- **The loop itself, as bullets in the order it happened.** Readers want to see the mechanics,
+  so list who or what did each step, each bullet a full plain sentence. Bullets beat prose for
+  process. One action per bullet (so "ran it N times on its own" and "then I did a few passes
+  myself" are two bullets). Only the repeating loop goes in the bullets.
+- **What happened after the loop, as its own short paragraph** that starts "After all that,
+  …". This is where follow-on steps go (a distill or summary step, proposed rules, and so on).
+- **A personal reaction.** Say how you feel about it ("I'm honestly pretty happy with the
+  results"), then say "There's an image below of the before and after" and invite them to the
+  full report ("You're welcome to see the full report"). Leave out findings, counts, and
+  problems found, even when the source material has them; they live in the report. The post
+  tells what you did, not every result. Don't add a formal ask.
+- **The image marker goes on its own line** right after the reaction, never inside a paragraph.
+- **A closing line about what you're excited to do next**, in your own voice, after the image.
+- **Links as a final row**, labeled, after the closing line: `→ [Report](url) [Draft PR](url)`.
+  This replaces the inline-link rule below for shares.
+- No section labels. Skip generic closers like "Take a look and let me know."
 
 ### Any type
 
@@ -120,32 +133,40 @@ Plain is not flat. Write the way Matt would say it to a colleague at their desk.
 
 Check the draft against these before returning it:
 
-- It narrates process ("a coding agent did X, then a critic did Y, then …") instead of leading
-  with what happened and why it matters.
+- It uses a fixed template of labeled sections ("The idea / Where it is today / Next").
+- The title is a headline or topic label instead of a plain name for what was done.
+- The mechanics are squeezed into one prose sentence instead of listed as bullets.
 - Every sentence is the same length and shape.
-- The title or opener is a topic label rather than a reason to read.
-- Findings are described in adjectives instead of what changed.
-- The close is a generic "Take a look and let me know."
+- Results are described in adjectives or piled-on stats instead of left to the report.
 - It would read the same if you swapped in a different project.
 
-### Example
+### Example (a share, in Matt's own words)
 
-Mechanical:
+> **First Draft of an Agentic Design Loop**
+>
+> Iterating on the Vault Agent Lab idea I posted about a bit ago, I ran a prompt "Redesign our
+> Admin Settings page" through an agentic loop. The loop looked like this:
+> • An agent used the design rules I had made to redesign the page following the small baseline
+> set of rules
+> • After each redesign, a design critique agent would critique it based on a taste profile I
+> created and give recommendations for improvement
+> • I ran this automated loop 5 times on its own
+> • Then I did a few passes on my own at the end tweaking small things
+>
+> After all that, I created a `distill` step to review all the changes we made and propose new
+> rules, Vault token/component changes, and updates to the critic's taste profile.
+>
+> There's an image below of the before and after and I'm honestly pretty happy with the
+> results. You're welcome to see the full report in Figma. I have a draft PR open with all
+> these rules and I'm excited to get this first version out and usable both in Design Studio
+> and also through QM.
+>
+> [IMAGE: before and after]
+>
+> → [Agentic Loop Report] [Draft Rules PR]
 
-> **Design eval loop: agents redesigning a page with a critic in the loop**
-> **The idea:** design rules alone get an agent to a cleaner page, not a better one.
-> **Where it is today:** a coding agent rebuilt Admin Settings using our Vault rules. A critic
-> agent trained on my design taste reviewed each version. After 11 cycles the page is grouped
-> and much less button-heavy.
-
-Alive:
-
-> **Design rules got our agent to a cleaner Admin Settings page. They never got it to a better one.**
-> What did: a second agent that critiques each version the way I would, blind, and sends the
-> first one back to fix what it found. After 11 rounds the page is grouped and far less
-> button-heavy.
-
-The second leads with the finding, uses fewer steps, and sounds like a person.
+Match this shape and register for shares. Add a few words defining any term a cold reader
+wouldn't know (for example, what the Lab or QM is) without breaking the flow.
 
 ## Formatting
 
