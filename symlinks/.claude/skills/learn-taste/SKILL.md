@@ -20,6 +20,7 @@ Two files, both in ai-brain (follow its `CLAUDE.md` when editing):
 - `/learn-taste since <YYYY-MM-DD>` or `/learn-taste <session ids>` backfills from past transcripts.
 - `/learn-taste brain` learns from ai-brain notes: `me/` and design decisions in the spheres, including `personal/`.
 - `/learn-taste work <url or path>` learns from design work Matt made and stands behind, such as mattfelten.com, his portfolio, and personal projects.
+- `/learn-taste loop <run folder>` learns from a design eval loop: a build → critique → fix run whose folder holds per-cycle critiques. See **Loop mode** below.
 - `/learn-taste prune` merges overlapping principles, tightens vague ones, and moves anything that fails the bar out of the profile.
 
 ## The bar
@@ -72,6 +73,16 @@ Skip functional bugs, task, scope and process instructions, tool, git and workfl
    - Add the evidence under its principle's heading in the evidence file, using the format below.
    - Bump `updated` on both files. Keep principles to about 15; if a new one would push past that, merge.
 5. **Report.**
+
+## Loop mode
+
+A loop run tests the critic against Matt, so it teaches the profile in three ways. Read every cycle's `critique.md` in the run folder, the run's transcript (Matt's turns, via `extract_turns.py`), and any parent notes.
+
+- **Matt's reactions are taste.** His direction between cycles, his Layer 0 answers, and anything he overrode or praised in a screen are signals like any other, so place them with the altitude table.
+- **Churn is a gap in the profile.** If the critic reverses itself across cycles (wider, then narrower; muted, then dark), the profile has no stance there. Don't invent one: ask Matt, and record his answer as a default.
+- **False positives are profile bugs.** If the critic flagged something that wasn't true or wasn't Matt's taste, find which principle or failure sign misled it and tighten the wording. Never special-case the critic.
+
+Critic findings that Matt never reacted to are not evidence of his taste, however consistent they are. They go to the distill's rules and system streams, not here.
 
 ## Formats
 
