@@ -60,12 +60,21 @@ essential context makes the update more trustworthy or actionable.
 
 ### Share or announcement
 
-For showing new work: a proof of concept, a prototype, a launch. Aim for under 100 words.
+For showing new work: a proof of concept, a prototype, a launch. Aim for under 100 words. This
+is a person telling colleagues about something they're excited about, not a project report.
 
-- **A bold title line** naming the thing. It replaces the opener.
-- **The idea:** the hypothesis or problem, in one or two sentences.
-- **Where it is today:** what works now, described concretely.
-- **Next:** what's coming, and the one ask.
+- **A bold hook line** that replaces the opener. Lead with the most interesting true thing: the
+  surprising finding, the tension, or the problem in human terms. A hook makes someone want to
+  read the next line; a topic label ("Design eval loop: …") doesn't.
+- **The story, in 2–3 sentences of prose.** What we tried, what happened, what it means. Pick
+  the one finding worth remembering and put a concrete detail on it, instead of listing
+  everything that was done. No section labels by default.
+- **The ask, as an invitation.** Say what you actually want from them and why their input
+  matters. Skip generic closers like "Take a look and let me know."
+- Mention what's next in a clause or one short line, not a labeled section.
+
+Labeled sections (**The idea:** / **Where it is today:** / **Next:**) are a fallback for when
+the post has to be skimmed in a few seconds. Don't open with them.
 
 ### Any type
 
@@ -90,9 +99,53 @@ For showing new work: a proof of concept, a prototype, a launch. Aim for under 1
 
 ## Voice
 
-- Plain and literal. No metaphor, no em-dashes or clever punctuation. Use commas and periods,
-  and split long sentences.
-- Decisive over hedged. State the point; save softening for things that really are optional.
+Plain is not flat. Write the way Matt would say it to a colleague at their desk.
+
+- **First person and contractions.** "I", "we", "it's", "didn't". Name who did what.
+- **Have a point of view.** Say what surprised you, what you think it means, what you're unsure
+  about. A post with no opinion reads like a changelog.
+- **One vivid concrete detail beats three abstract adjectives.** "Cleaner", "better",
+  "streamlined", "easy to navigate" are filler. Show the thing: what it looked like before,
+  what it looks like now. A single number or specific example is welcome when it makes the
+  claim real. Pile on stats only when the audience needs them to decide.
+- **Vary sentence length.** A short sentence after a longer one lands. Avoid strings of
+  same-shaped sentences and parallel triplets.
+- **Warmth and light humor are welcome** when they come out naturally. Don't force them, and
+  drop them for anything serious (risk, incident, data loss).
+- **Decisive over hedged.** State the point; save softening for things that really are optional.
+- No em-dashes or clever punctuation. Commas and periods, and split long sentences. No stretched
+  metaphor; a plain figure of speech a colleague would actually say is fine.
+
+### Reads as mechanical when
+
+Check the draft against these before returning it:
+
+- It narrates process ("a coding agent did X, then a critic did Y, then …") instead of leading
+  with what happened and why it matters.
+- Every sentence is the same length and shape.
+- The title or opener is a topic label rather than a reason to read.
+- Findings are described in adjectives instead of what changed.
+- The close is a generic "Take a look and let me know."
+- It would read the same if you swapped in a different project.
+
+### Example
+
+Mechanical:
+
+> **Design eval loop: agents redesigning a page with a critic in the loop**
+> **The idea:** design rules alone get an agent to a cleaner page, not a better one.
+> **Where it is today:** a coding agent rebuilt Admin Settings using our Vault rules. A critic
+> agent trained on my design taste reviewed each version. After 11 cycles the page is grouped
+> and much less button-heavy.
+
+Alive:
+
+> **Design rules got our agent to a cleaner Admin Settings page. They never got it to a better one.**
+> What did: a second agent that critiques each version the way I would, blind, and sends the
+> first one back to fix what it found. After 11 rounds the page is grouped and far less
+> button-heavy.
+
+The second leads with the finding, uses fewer steps, and sounds like a person.
 
 ## Formatting
 
