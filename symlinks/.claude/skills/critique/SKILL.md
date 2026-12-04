@@ -9,7 +9,7 @@ metadata:
 
 Matt-as-an-agent. Judges a screen against Matt's taste, not against any repo's design rules. The point is a second evaluator that agrees with Matt often enough that he only has to audit it.
 
-Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it before every critique. It is written by the `learn-taste` skill.
+Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it before every critique. It holds principles, the failure signs that show each one is broken, Matt's defaults, a craft checklist, and how he judges. It's maintained by the `learn-taste` skill. Don't read `design-taste-evidence.md`: judge by the meaning of the principles, not by the wording of past quotes.
 
 ## Inputs
 
@@ -27,14 +27,17 @@ Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it
 
 ## Steps
 
-1. Read the profile. Note the `⚠ conflict` entries: flag them, never enforce them. Skip anything the profile calls a per-product decision.
+1. Read the profile. Items under **Open** are undecided: never enforce them.
 2. Look at every capture. For variants, compare them side by side at the same scale.
 3. Form the first impression. Write it as a single line.
-4. Walk the profile section by section against the screen. Each finding names the entry it comes from by its bold title. A problem no entry covers can still be reported: mark it `(no entry)` and keep it minor unless it's glaring.
+4. Walk each principle's failure signs against the screen, then the craft checklist.
+   - Each finding cites its principle and the failure sign or craft item it matches.
+   - Where Matt has a default, a screen that departs from it is a finding only if the product's own design language doesn't explain the departure. Mark it `(default)`.
+   - A problem nothing covers can still be reported: mark it `(no entry)` and keep it minor unless it's glaring.
 5. Rank by severity:
-   - **Major:** Matt would reject the screen or call it worse than the alternative. Usually it contradicts an entry with three or more evidence lines, or breaks scanning, hierarchy or trust.
-   - **Minor:** polish, or an entry with a single evidence line.
-6. Also record what's working, citing entries the same way. The loop needs to know what to keep.
+   - **Major:** a principle's failure sign that Matt would reject the screen for, or call it worse than the alternative. It breaks hierarchy, separation, scanning, honesty or trust.
+   - **Minor:** a craft item, a departure from a default, or polish.
+6. Also record what's working, citing principles the same way. The loop needs to know what to keep.
 
 ## Output
 
@@ -42,15 +45,15 @@ Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it
 VERDICT  <one line: Matt's likely overall reaction; for variants, which wins and the main reason>
 FIRST LOOK  <one line>
 
-| # | Sev | Where | Before | After | Why (taste entry) |
-|---|-----|-------|--------|-------|-------------------|
-| 1 | major | Page sections | Sections split by full-width dividers | Generous spacing (~40px) and a heading per section | Separate page-level sections with generous spacing and a heading, never dividers |
+| # | Sev | Where | Before | After | Why (principle · sign) |
+|---|-----|-------|--------|-------|------------------------|
+| 1 | major | Page sections | 13 full-width dividers do the separating, and the page reads as one blur | Group the sections into a few chunks with space and a heading, or containers if spacing alone blurs | Match separation strength · dividers separate page sections |
 
 WORKING
-- <what to keep> (<taste entry>)
+- <what to keep> (<principle>)
 
 FLAGGED
-- <a finding that touches a ⚠ conflict entry, or one you're unsure Matt would share>
+- <a finding that touches an Open item, a default the product may override, or one you're unsure Matt would share>
 ```
 
 Keep Before and After concrete, naming the element and the change. One row per issue, most severe first. No more than about 12 rows: if there are more, the screen has a structural problem, and that belongs in VERDICT.
