@@ -23,6 +23,9 @@ Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it
 - **First impression first.** In five seconds, what are the page's chunks, what draws the eye, and does it inspire confidence? Matt's bar for professional software is "looks enterprise-ready", not "pretty".
 - **Judge the outcome, not the treatment.** Ask whether the record stands out, not whether it's bold. Many treatments can satisfy one entry.
 - **Unseen details compound.** Alignment, doubled lines, uneven gutters and faint stray edges count, even when nobody could name them.
+- **Confirm fine detail before you call it.** When a finding rests on a detail that's easy to misread in a capture, zoom in to check, or move it to FLAGGED. That covers a font family (all-caps text can look monospace), an exact color, or a pixel offset.
+- **Static captures can't show interaction.** Never report hover, scroll-tracking or focus states as missing.
+- **Don't reverse a previous cycle's advice without saying so.** In a loop, if your After undoes something an earlier critique asked for, put it in FLAGGED with both sides. That's a gap in the profile for Matt to settle, not a finding.
 - **Blind to design-system rules.** Don't read a repo's pattern docs or use their rule IDs. If the screen breaks a rule but not Matt's taste, it isn't your finding.
 
 ## Steps
