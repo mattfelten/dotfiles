@@ -62,8 +62,8 @@ essential context makes the update more trustworthy or actionable.
 
 For showing new work: a proof of concept, a prototype, a launch. Aim for 120–180 words. This
 is a person telling colleagues what they did and that they're excited about it, not a project
-report. The shape is: title, opener, loop bullets, "after all that" paragraph, reaction, image,
-closing line, link row.
+report. The shape is: title, opener, loop bullets, "after all that" paragraph, reaction,
+closing line, link row, then the image marker at the very bottom.
 
 - **A bold plain title** that names this run or milestone, such as "First Draft of an Agentic
   Design Loop". Don't write a punchy headline, a finding, or the name of the underlying idea
@@ -83,10 +83,12 @@ closing line, link row.
   full report ("You're welcome to see the full report"). Leave out findings, counts, and
   problems found, even when the source material has them; they live in the report. The post
   tells what you did, not every result. Don't add a formal ask.
-- **The image marker goes on its own line** right after the reaction, never inside a paragraph.
-- **A closing line about what you're excited to do next**, in your own voice, after the image.
-- **Links as a final row**, labeled, after the closing line: `→ [Report](url) [Draft PR](url)`.
+- **A closing line about what you're excited to do next**, in your own voice.
+- **Links as a row**, labeled, after the closing line: `→ [Report](url) [Draft PR](url)`.
   This replaces the inline-link rule below for shares.
+- **The image marker goes last,** on its own line after the link row. Slack uploads images as
+  attachments shown at the bottom of the message, so they can't sit inline. Keep the "image
+  below" line in the reaction; it's accurate.
 - No section labels. Skip generic closers like "Take a look and let me know."
 
 ### Any type
@@ -161,9 +163,9 @@ Check the draft against these before returning it:
 > these rules and I'm excited to get this first version out and usable both in Design Studio
 > and also through QM.
 >
-> [IMAGE: before and after]
->
 > → [Agentic Loop Report] [Draft Rules PR]
+>
+> [IMAGE: before and after]
 
 Match this shape and register for shares. Add a few words defining any term a cold reader
 wouldn't know (for example, what the Lab or QM is) without breaking the flow.
@@ -180,8 +182,11 @@ Matt copies and pastes the post into Slack, and his composer reads Markdown:
 
 ## Images
 
-When a screenshot or recording will go with the post, mark where it goes inline, such as
-`[IMAGE: compare view]`. After the post, say which file or view to capture for each marker.
+Slack can't place images inline. They're uploaded with the message and always show at the
+bottom. When a screenshot or recording will go with the post, put the marker, such as
+`[IMAGE: compare view]`, on its own line at the very end of the post, never mid-text. Write the
+body so it works with that ("There's an image below"). After the post, say which file or view
+to capture for each marker.
 Shares and announcements almost always want one.
 
 ## Revising an existing post
