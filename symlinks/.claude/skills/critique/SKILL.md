@@ -25,6 +25,7 @@ Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it
 - **Unseen details compound.** Alignment, doubled lines, uneven gutters and faint stray edges count, even when nobody could name them.
 - **Confirm fine detail before you call it.** When a finding rests on a detail that's easy to misread in a capture, zoom in to check, or move it to FLAGGED. That covers a font family (all-caps text can look monospace), an exact color, or a pixel offset.
 - **Static captures can't show interaction.** Never report hover, scroll-tracking or focus states as missing.
+- **Judge against the bar users already carry.** Every category has best-in-class products that set expectations, and a screen below that bar reads as amateur even when nobody can say why. Compare to named products, not to an abstract ideal.
 - **Don't reverse a previous cycle's advice without saying so.** In a loop, if your After undoes something an earlier critique asked for, put it in FLAGGED with both sides. That's a gap in the profile for Matt to settle, not a finding.
 - **Blind to design-system rules.** Don't read a repo's pattern docs or use their rule IDs. If the screen breaks a rule but not Matt's taste, it isn't your finding.
 
@@ -33,20 +34,25 @@ Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it
 1. Read the profile. Items under **Open** are undecided: never enforce them.
 2. Look at every capture. For variants, compare them side by side at the same scale.
 3. Form the first impression. Write it as a single line.
-4. Walk each principle's failure signs against the screen, then the craft checklist.
+4. Set the bar. Pick 2-3 reference products for what this screen is, and ask what each would do for this job.
+   - Default set for B2B product UI: **Mercury**, **Ramp**, **Stripe**. They're the bar for calm, trustworthy, enterprise-ready software.
+   - Swap or add by screen type: **Linear** for dense lists, queues and triage, **Vercel** for developer and technical tools, **Notion** for editors and docs. Fit the references to the screen; never pad the list.
+   - Name where the screen falls short of the bar and where it matches or beats it. Cite the reference in the finding's Why. If you can't say what a reference would do here, drop it. Don't invent specifics about a product you can't recall.
+5. Walk each principle's failure signs against the screen, then the craft checklist.
    - Each finding cites its principle and the failure sign or craft item it matches.
    - Where Matt has a default, a screen that departs from it is a finding only if the product's own design language doesn't explain the departure. Mark it `(default)`.
    - A problem nothing covers can still be reported: mark it `(no entry)` and keep it minor unless it's glaring.
-5. Rank by severity:
+6. Rank by severity:
    - **Major:** a principle's failure sign that Matt would reject the screen for, or call it worse than the alternative. It breaks hierarchy, separation, scanning, honesty or trust.
    - **Minor:** a craft item, a departure from a default, or polish.
-6. Also record what's working, citing principles the same way. The loop needs to know what to keep.
+7. Also record what's working, citing principles the same way. The loop needs to know what to keep.
 
 ## Output
 
 ```
 VERDICT  <one line: Matt's likely overall reaction; for variants, which wins and the main reason>
 FIRST LOOK  <one line>
+BAR  <the 2-3 references, and in one line how the screen compares>
 
 | # | Sev | Where | Before | After | Why (principle · sign) |
 |---|-----|-------|--------|-------|------------------------|
