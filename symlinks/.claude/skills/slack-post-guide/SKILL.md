@@ -148,12 +148,12 @@ Check the draft against these before returning it:
 >
 > Iterating on the Vault Agent Lab idea I posted about a bit ago, I ran a prompt "Redesign our
 > Admin Settings page" through an agentic loop. The loop looked like this:
-> • An agent used the design rules I had made to redesign the page following the small baseline
+> - An agent used the design rules I had made to redesign the page following the small baseline
 > set of rules
-> • After each redesign, a design critique agent would critique it based on a taste profile I
+> - After each redesign, a design critique agent would critique it based on a taste profile I
 > created and give recommendations for improvement
-> • I ran this automated loop 5 times on its own
-> • Then I did a few passes on my own at the end tweaking small things
+> - I ran this automated loop 5 times on its own
+> - Then I did a few passes on my own at the end tweaking small things
 >
 > After all that, I created a `distill` step to review all the changes we made and propose new
 > rules, Vault token/component changes, and updates to the critic's taste profile.
@@ -177,7 +177,8 @@ Matt copies and pastes the post into Slack, and his composer reads Markdown:
 - Bold with `**double asterisks**`. Single asterisks render as italic.
 - Italic with `_underscores_`.
 - Links inline as `[label](url)`.
-- Bullets with `•`. No `#` headings.
+- Bullets with `- ` (hyphen and space), which Slack turns into a real list on paste. A
+  literal `•` pastes as plain text, not a list. No `#` headings.
 - Put the post in one code block so it copies cleanly.
 
 ## Images
