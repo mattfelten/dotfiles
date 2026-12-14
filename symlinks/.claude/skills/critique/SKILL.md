@@ -1,6 +1,6 @@
 ---
 name: critique
-description: Critique a UI screen the way Matt would, using his taste profile (ai-brain me/design-taste.md). Takes screenshots, a URL, or a Figma node, plus an optional brief; returns what's working and what isn't as a ranked Before/After/Why table that cites the taste entry behind each finding. Use when Matt runs /critique, asks how a screen looks or which variant is better, or as the critic step in a design eval loop.
+description: Critique a product screen, brand or marketing page, or portfolio page the way Matt would, using his taste profile (ai-brain me/design-taste.md). Takes screenshots, a URL, or a Figma node, plus an optional brief; returns what's working and what isn't as a ranked Before/After/Why table that cites the taste entry behind each finding. Use when Matt runs /critique, asks how a screen looks or which variant is better, or as the critic step in a design eval loop.
 metadata:
   version: "1.0.0"
 ---
@@ -31,6 +31,7 @@ Taste profile: `~/Projects/personal/ai-brain/me/design-taste.md`. Read all of it
 ## Steps
 
 1. Read the profile. Items under **Open** are undecided: never enforce them.
+   - Name the surface (product UI, brand and marketing, or portfolio and personal site), then apply the shared principles plus that surface's section only. Judge a page that mixes surfaces region by region.
 2. Look at every capture. For variants, compare them side by side at the same scale.
 3. Form the first impression. Write it as a single line.
 4. Walk each principle's failure signs against the screen, then the craft checklist.
