@@ -11,7 +11,7 @@ Keeps Matt's taste profile current, so the `critique` skill judges screens the w
 
 Two files, both in ai-brain (follow its `CLAUDE.md` when editing):
 
-- `~/Projects/personal/ai-brain/me/design-taste.md` is what the critic reads: principles, failure signs, Matt's defaults, a craft checklist, and how he judges.
+- `~/Projects/personal/ai-brain/me/design-taste.md` is what the critic reads: principles, failure signs, Matt's defaults, a craft checklist, and how he judges. It's split by surface: shared principles, then **Product UI**, **Brand and marketing**, and **Portfolio and personal sites**.
 - `~/Projects/personal/ai-brain/me/design-taste-evidence.md` records the quotes and observed work behind each principle. The critic never reads it, so it judges by meaning, not wording.
 
 ## Modes
@@ -25,7 +25,7 @@ Two files, both in ai-brain (follow its `CLAUDE.md` when editing):
 
 ## The bar
 
-Every principle has to pass this test: **a seasoned product designer would agree with it, and applying it to any project makes the outcome better.** Most signals don't become principles. Each one lands at one of these altitudes:
+Every principle has to pass this test: **a seasoned designer working on that surface would agree with it, and applying it to any project on that surface makes the outcome better.** Decide the surface first. A signal that holds everywhere goes in the shared principles, and one that holds only on product, brand or portfolio work goes in that surface's section. Most signals don't become principles. Each one lands at one of these altitudes:
 
 | Altitude | What it is | Where it goes |
 |---|---|---|
@@ -54,7 +54,9 @@ Write the meaning, not his wording. A quote is evidence; the profile states the 
 - An `AskUserQuestion` answer, especially free-text notes and picks that weren't the recommended option.
 - A confirmed non-obvious choice.
 - A comparison between options ("A is better than B because …").
-- **Work Matt made and stands behind.** A pattern counts only when it's deliberate and repeats across his work. Mark the evidence `observed`; its why is _(inferred)_. A personal site isn't product UI, so generalize only what would hold on a working tool.
+- **Work Matt made and stands behind.** A pattern counts only when it's deliberate and repeats across his work. Mark the evidence `observed`; its why is _(inferred)_. Patterns from his personal site and case studies go in **Portfolio and personal sites**. They're promoted to the shared principles only when they would also hold on product or brand work.
+
+- **Saves in MyMind.** He leaves no notes on saves, so a save is curation, weaker than work he made. Count a pattern only when it repeats across separate save sessions, mark it `observed: saved`, and label any default it creates _(from saves, unconfirmed)_.
 
 Skip functional bugs, task, scope and process instructions, tool, git and workflow preferences, one-off content edits, and anything he didn't actually react to.
 
