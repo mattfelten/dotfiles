@@ -1,0 +1,32 @@
+#!/bin/sh
+# notify "Tests pass ✓"
+# Progress notification for Claude threads. Inside Rex, writes an OSC 777
+# escape to the Rex pane's tty so Rex shows it (Rex icon, session name in the
+# title). Bash tool output never reaches the pane, so the tty is found by
+# walking up the process tree. Anywhere else, falls back to osascript.
+
+msg=$(printf '%s' "$*" | tr -d '\000-\037\177')
+[ -n "$msg" ] || { echo "usage: notify MESSAGE" >&2; exit 2; }
+
+tty=""
+in_rex=0
+p=$$
+while [ "${p:-0}" -gt 1 ]; do
+	t=$(ps -o tty= -p "$p" 2>/dev/null | tr -d ' ')
+	# keep the topmost tty: background Claude jobs sit under a private pty,
+	# and the Rex pane is further up
+	case "$t" in "" | "??") ;; *) tty="$t" ;; esac
+	case "$(ps -o comm= -p "$p" 2>/dev/null)" in *"Rex Server"*) in_rex=1 ;; esac
+	p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
+done
+
+if [ "$in_rex" = 1 ] && [ -n "$tty" ] &&
+	printf '\033]777;notify;Claude;%s\007' "$msg" 2>/dev/null >"/dev/$tty"; then
+	exit 0
+fi
+
+osascript - "$msg" <<'EOF'
+on run argv
+	display notification (item 1 of argv) with title "Claude"
+end run
+EOF
