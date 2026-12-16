@@ -14,7 +14,7 @@ brew 'powerlevel10k'
 ## Dev
 brew 'gh'
 brew 'glab'
-cask "claude-code"
+cask "claude-code@latest"
 cask "visual-studio-code"
 
 ## Communication
