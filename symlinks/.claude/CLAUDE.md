@@ -39,6 +39,18 @@ When delegating, write a self-contained brief (goal, files, constraints, definit
 
 When we've done the same kind of task a few times (same brief, same steps), suggest turning it into a named agent (`.claude/agents/`) or a skill, with a one-line proposal of its scope.
 
+## Progress notifications
+
+I run many threads at once and lose track of the ones I'm not watching. Send a macOS notification at milestones of longer work: PR marked ready, tests pass, tests failed and you're retrying, blocked on me, task done. Skip quick replies and routine steps.
+
+When you start work that will notify, say so up front in one line, e.g. "I'll notify you when tests pass or if I get stuck." so I know I can switch to something else. Then keep that promise.
+
+```sh
+osascript -e 'display notification "Tests pass ✓" with title "Claude"'
+```
+
+Keep the message to a few words, no repo or branch, e.g. "Tests pass ✓", "Tests failed. Trying again.", "PR marked ready". Don't use `PushNotification`: it stays silent whenever the Rex app is frontmost, even for unwatched sessions.
+
 ## Code review comments
 
 When drafting code-review / MR comments, write in my voice:
