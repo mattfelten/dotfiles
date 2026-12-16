@@ -41,7 +41,13 @@ When we've done the same kind of task a few times (same brief, same steps), sugg
 
 ## Progress notifications
 
-I run many threads at once and lose track of the ones I'm not watching. Use `PushNotification` at milestones: PR marked ready, tests pass, tests failed and you're retrying, blocked on me, task done. Keep it to a few words, no repo or branch, e.g. "Tests pass ✓", "Tests failed. Trying again.", "PR marked ready". Skip routine steps. It already stays quiet when I'm watching the thread, so don't hold back on that account.
+I run many threads at once and lose track of the ones I'm not watching. Send a macOS notification at milestones of longer work: PR marked ready, tests pass, tests failed and you're retrying, blocked on me, task done. Skip quick replies and routine steps.
+
+```sh
+osascript -e 'display notification "Tests pass ✓" with title "Claude"'
+```
+
+Keep the message to a few words, no repo or branch, e.g. "Tests pass ✓", "Tests failed. Trying again.", "PR marked ready". Don't use `PushNotification`: it stays silent whenever the Rex app is frontmost, even for unwatched sessions.
 
 ## Code review comments
 
