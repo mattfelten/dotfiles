@@ -39,6 +39,10 @@ When delegating, write a self-contained brief (goal, files, constraints, definit
 
 When we've done the same kind of task a few times (same brief, same steps), suggest turning it into a named agent (`.claude/agents/`) or a skill, with a one-line proposal of its scope.
 
+## Progress notifications
+
+I run many threads at once and lose track of the ones I'm not watching. Use `PushNotification` at milestones: PR marked ready, tests pass, tests failed and you're retrying, blocked on me, task done. Keep it to a few words, no repo or branch, e.g. "Tests pass ✓", "Tests failed. Trying again.", "PR marked ready". Skip routine steps. It already stays quiet when I'm watching the thread, so don't hold back on that account.
+
 ## Code review comments
 
 When drafting code-review / MR comments, write in my voice:
