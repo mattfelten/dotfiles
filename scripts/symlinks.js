@@ -8,6 +8,10 @@ import chalk from 'chalk';
 const dotfilesDir = new URL('../symlinks', import.meta.url).pathname;
 const homeDir = os.homedir();
 
+// Optional private overlay with the same layout, cloned next to this repo. Skipped if absent.
+const overlayDir = path.resolve(dotfilesDir, '..', '..', 'dotfiles-work', 'symlinks');
+const sourceDirs = [dotfilesDir, overlayDir].filter((dir) => fs.existsSync(dir));
+
 // Directories whose *immediate children* are each symlinked as a whole unit (dir or
 // file), while the parent stays a real directory in $HOME. This lets our synced entries
 // coexist with entries other tools manage in the same directory — e.g. ~/.claude/skills
@@ -54,38 +58,40 @@ function link(sourcePath, relativePath) {
 	console.log(chalk.green(`✓  Created symlink: ${relativePath}`));
 }
 
-// 1) Merge parents: symlink each immediate child as a whole unit, keeping the parent real.
-for (const parentRel of MERGE_PARENTS) {
-	const parentSrc = path.join(dotfilesDir, parentRel);
-	if (!fs.existsSync(parentSrc)) continue;
+for (const sourceDir of sourceDirs) {
+	// 1) Merge parents: symlink each immediate child as a whole unit, keeping the parent real.
+	for (const parentRel of MERGE_PARENTS) {
+		const parentSrc = path.join(sourceDir, parentRel);
+		if (!fs.existsSync(parentSrc)) continue;
 
-	const parentTarget = path.join(homeDir, parentRel);
-	if (!fs.existsSync(parentTarget)) {
-		fs.mkdirSync(parentTarget, { recursive: true });
-		console.log(
-			chalk.blue(`📂 Created directory: ${path.relative(homeDir, parentTarget)}`),
-		);
+		const parentTarget = path.join(homeDir, parentRel);
+		if (!fs.existsSync(parentTarget)) {
+			fs.mkdirSync(parentTarget, { recursive: true });
+			console.log(
+				chalk.blue(`📂 Created directory: ${path.relative(homeDir, parentTarget)}`),
+			);
+		}
+
+		for (const child of fs.readdirSync(parentSrc)) {
+			link(path.join(parentSrc, child), path.join(parentRel, child));
+		}
 	}
 
-	for (const child of fs.readdirSync(parentSrc)) {
-		link(path.join(parentSrc, child), path.join(parentRel, child));
+	// 2) Everything else: symlink individual files (skipping merge-parent subtrees).
+	const entries = fs.readdirSync(sourceDir, {
+		recursive: true,
+		withFileTypes: true,
+	});
+
+	for (const entry of entries) {
+		if (entry.isDirectory()) continue;
+
+		const sourcePath = path.join(entry.parentPath, entry.name);
+		const relativePath = path.relative(sourceDir, sourcePath);
+		if (underMergeParent(relativePath)) continue;
+
+		link(sourcePath, relativePath);
 	}
-}
-
-// 2) Everything else: symlink individual files (skipping merge-parent subtrees).
-const entries = fs.readdirSync(dotfilesDir, {
-	recursive: true,
-	withFileTypes: true,
-});
-
-for (const entry of entries) {
-	if (entry.isDirectory()) continue;
-
-	const sourcePath = path.join(entry.parentPath, entry.name);
-	const relativePath = path.relative(dotfilesDir, sourcePath);
-	if (underMergeParent(relativePath)) continue;
-
-	link(sourcePath, relativePath);
 }
 
 console.log(chalk.blue.bold('\n✨ Symlinks done!\n'));

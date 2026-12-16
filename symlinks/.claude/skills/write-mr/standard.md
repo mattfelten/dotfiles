@@ -1,7 +1,8 @@
 # The description standard
 
-The standard every MR/PR description gets held to. This file is the whole of it — read it before
-writing, and don't work from memory.
+The standard for MR/PR descriptions in repos without their own template. A repo that ships a
+template sets its own rules instead (see `SKILL.md`). This file is the whole of the standard — read
+it before writing, and don't work from memory.
 
 The goal is **legibility, not brevity**. A reviewer should skim it and know what changed and why, so
 they know what to look for. Short is a side effect of that, never the target. Bullets over
@@ -9,8 +10,7 @@ paragraphs is the mechanism, because a list can be glanced at and a paragraph ha
 
 ## Two sections are mandatory
 
-On every change, however small, in every repo. If the repo's template has them, they're already
-there. If it has no template, use them anyway.
+On every change, however small.
 
 ### Why / Purpose
 

@@ -10,9 +10,11 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
-# Homebrew
-local brew_path="$(brew --prefix)"
-export PATH=$brew_path/bin:$PATH
+# Homebrew (not on PATH yet on a fresh machine, so find it by location)
+for b in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  [[ -x $b ]] && eval "$($b shellenv)" && break
+done
+local brew_path="$HOMEBREW_PREFIX"
 source $brew_path/share/powerlevel10k/powerlevel10k.zsh-theme
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -33,6 +35,22 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # Setup Powerlevel10k theme
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+source $brew_path/share/powerlevel10k/powerlevel10k.zsh-theme
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/matt.felten/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
+
+# Use Figma API token if there is one
+# To store, run `security add-generic-password -a "$USER" -s figma-api-token -w`
+if _figma_token="$(security find-generic-password -a "$USER" -s figma-api-token -w 2>/dev/null)"; then
+  export FIGMA_TOKEN="$_figma_token"
+fi
+unset _figma_token
+
+# Set default editor to nano
+export EDITOR="nano"
+export VISUAL="nano"

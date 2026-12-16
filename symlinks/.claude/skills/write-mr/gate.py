@@ -7,7 +7,7 @@ The same check runs automatically on the real create call. Running it here first
 means an unclear description costs a few cents to find out about instead of a
 blocked command half way through publishing.
 
-The title is passed along with the body because a Jira key usually lives in the
+The title is passed along with the body because an issue key usually lives in the
 title, and whether a ticket is linked decides how long the Why should be.
 
 Prints PASS, or FAIL with the critique and exit code 1. If the check itself
@@ -40,7 +40,7 @@ def main():
     # The check reads a description out of a create command, so hand it one.
     command = "glab mr create --title %s --description-file %s" % (
         json.dumps(title), body_path)
-    payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}})
+    payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}, "cwd": os.getcwd()})
 
     try:
         proc = subprocess.run(
@@ -53,7 +53,7 @@ def main():
 
     verdict = proc.stdout.strip()
     if not verdict:
-        print("PASS - the description meets the standard.")
+        print("PASS - the description meets the standard, or the repo's own template sets the rules.")
         return 0
 
     try:
